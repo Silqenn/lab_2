@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!-- ════════════════════════════════════════════════════════════════════
+     ЛР2, частина 1 — резюме на чистому HTML (без CSS і JavaScript).
+     Підказки для захисту позначені хештегами. Ctrl+F → #хештег.
+     «П1.4» = питання 4 частини 1 у шпаргалці.
+     #структура #meta #посилання #картинка #семантика #заголовки
+     #списки #форма #label #input #get #валідація
+     ════════════════════════════════════════════════════════════════════ -->
+
+<!-- #структура · П1.2 → DOCTYPE (рядок 1) каже браузеру «це HTML5». Він завжди перший:
+     без нього вмикається старий режим сумісності (quirks mode) і сторінка малюється криво -->
+<!-- #структура → html — корінь усієї сторінки; lang="uk" — мова для читалок
+     екрана, автоперекладу й пошуковиків -->
+<html lang="uk">
+  <!-- #структура → head: службова частина, на сторінці її не видно -->
+  <head>
+    <!-- #meta · П1.6 → кодування UTF-8: щоб українські літери не стали «кракозябрами» -->
+    <meta charset="UTF-8" />
+    <!-- #meta → viewport: на телефоні ширина сторінки = ширина екрана (не зменшена копія ПК) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- #meta → description: короткий опис, який Google показує під заголовком у пошуку -->
+    <meta name="description" content="Резюме Дениса Одинчака: розробник сайтів, засновник вебстудії ODYN, студент кібербезпеки НУ «Львівська політехніка»." />
+    <!-- #meta → author: автор сторінки -->
+    <meta name="author" content="Одинчак Денис Тарасович" />
+    <!-- #структура → title: текст на вкладці браузера і заголовок у пошуку -->
+    <title>Денис Одинчак — резюме</title>
+    <!-- #посилання #фавікон · П1.7 П1.10 → link підключає зовнішній файл; rel="icon" = фавікон
+         (іконка на вкладці). href="favicon.svg" — ВІДНОСНИЙ шлях: файл лежить у цій же папці -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+
+  <!-- #структура → body: усе, що людина бачить на сторінці -->
+  <body>
+    <!-- #семантика · П1.4 → header — шапка сторінки. Семантичні теги кажуть, ЩО це за частина
+         (шапка, меню, основне, підвал). Це для пошуковиків, читалок екрана й зручності коду.
+         div нічого не означає, header — означає -->
+    <header>
+      <!-- #картинка · П1.9 → src — шлях до фото (відносний, у папці images).
+           alt — текст замість картинки: якщо фото не завантажилось або людина незряча.
+           width/height — браузер одразу резервує місце, і сторінка не «стрибає» -->
+      <img src="images/denys.jpg" alt="Фото Дениса Одинчака" width="240" height="300" />
+      <!-- #заголовки · П1.17 → h1 один на сторінку: головний заголовок (моє ім'я) -->
+      <h1>Денис Одинчак</h1>
+      <!-- #рядкові · П1.3 → p — блоковий (з нового рядка, на всю ширину);
+           strong — рядковий (всередині тексту) і означає «важливо» -->
+      <p>Розробник сайтів, засновник вебстудії <strong>ODYN</strong></p>
+      <p>Львів, Україна</p>
+
+      <!-- #семантика → nav — блок навігації (меню) -->
+      <nav>
+        <!-- #списки → ul — маркований список, li — його пункти -->
+        <ul>
+          <!-- #посилання · П1.8 → href="#pro-mene" — якір: стрибок до елемента з id="pro-mene"
+               на цій же сторінці -->
+          <li><a href="#pro-mene">Про мене</a></li>
+          <li><a href="#dosvid">Досвід</a></li>
+          <li><a href="#proyekty">Проєкти</a></li>
+          <li><a href="#osvita">Освіта</a></li>
+          <li><a href="#navychky">Навички</a></li>
+          <li><a href="#kontakty">Контакти</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- #семантика → main — основний вміст сторінки, буває лише один -->
+    <main>
+      <!-- #семантика → section — тематичний розділ зі своїм заголовком h2.
+           id — унікальне ім'я, на нього веде посилання з меню -->
+      <section id="pro-mene">
+        <!-- #заголовки → h2 — заголовки розділів; рівні йдуть по порядку h1 → h2 → h3 -->
+        <h2>Про мене</h2>
+        <p>
+          Проєктую й запускаю сайти для малого бізнесу: сервісів, майстрів, виробництв і магазинів.
+          Клієнт працює напряму з виконавцем, без менеджерів і посередників.
+        </p>
+        <p>
+          <!-- #рядкові → em — смисловий наголос (курсив) -->
+          Навчаюсь на спеціальності <em>«Кібербезпека»</em>, тому дивлюсь на кожен сайт очима
+          безпековика: захищені форми, домен і доступи оформлені на власника бізнесу.
+        </p>
+      </section>
+
+      <section id="dosvid">
+        <h2>Досвід роботи</h2>
+        <!-- #семантика → article — самостійний блок, який має сенс окремо (одне місце роботи) -->
+        <article>
+          <!-- #заголовки → h3 — підзаголовок усередині розділу h2 -->
+          <h3>Засновник і розробник — ODYN</h3>
+          <!-- #семантика → time з datetime — дата, зрозуміла машинам (пошуковикам) -->
+          <p><time datetime="2026">2026</time> — дотепер</p>
+          <ul>
+            <li>Створення сайтів «під ключ»: від лендінгу до інтернет-магазину</li>
+            <li>Робота з клієнтами з України та США</li>
+            <li>Налаштування домену, хостингу, аналітики та пошукової оптимізації (SEO)</li>
+            <li>Підтримка сайтів після запуску</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="proyekty">
+        <h2>Проєкти</h2>
+        <p>Реальні сайти клієнтів, які працюють зараз:</p>
+        <!-- #посилання · П1.8 → АБСОЛЮТНІ посилання: повна адреса з https:// на ІНШИЙ сайт.
+             target="_blank" — відкрити в новій вкладці.
+             rel="noopener noreferrer" — #безпека: нова вкладка не отримає доступу до моєї
+             сторінки через window.opener (захист від підміни сторінки, tabnabbing) -->
+        <ul>
+          <li>
+            <a href="https://studio-p.com.ua" target="_blank" rel="noopener noreferrer">Studio P</a>
+            — сайт салону краси з онлайн-записом і власна CRM для клієнток, записів і продажів.
+          </li>
+          <li>
+            <a href="https://sushi-che.vercel.app" target="_blank" rel="noopener noreferrer">Sushi Che</a>
+            — меню доставки суші з кошиком, адмінкою і замовленнями в Telegram-бот, Чернівці.
+          </li>
+          <li>
+            <a href="https://veniamin-olylife.vercel.app" target="_blank" rel="noopener noreferrer">OlyLife</a>
+            — тримовний сайт (українська, англійська, російська) з адмінкою і Telegram-ботом.
+          </li>
+          <li>
+            <a href="https://lvivenergo-prototyp.vercel.app" target="_blank" rel="noopener noreferrer">ЛЬВІВЕНЕРГО</a>
+            — прототип сайту на 21 сторінку для компанії з електромонтажу та електролабораторії.
+          </li>
+          <li>
+            <a href="https://kmet.com.ua" target="_blank" rel="noopener noreferrer">KMET Group</a>
+            — демонтаж будівель, Львів. Адмінка, CRM і чат-бот для заявок.
+          </li>
+          <li>
+            <a href="https://axononlabs.com" target="_blank" rel="noopener noreferrer">AXONON</a>
+            — інтернет-магазин функціональних добавок, Маямі, США.
+          </li>
+          <li>
+            <a href="https://neuropoetics.com/en/" target="_blank" rel="noopener noreferrer">NEUROPOETICA</a>
+            — сайт авторського методу психолога з онлайн-записом, США.
+          </li>
+          <li>
+            <a href="https://devolteks.com" target="_blank" rel="noopener noreferrer">ДЕВОЛТЕКС</a>
+            — двомовний сайт швейного виробництва, Самбір.
+          </li>
+          <li>
+            <a href="https://elektryk-lviv.com.ua" target="_blank" rel="noopener noreferrer">Електромонтаж Львів</a>
+            — калькулятор вартості й заявки в Telegram.
+          </li>
+        </ul>
+        <p>
+          Усі роботи — у портфоліо:
+          <a href="https://odyn-sites.vercel.app" target="_blank" rel="noopener noreferrer">odyn-sites.vercel.app</a>
+        </p>
+      </section>
+
+      <section id="osvita">
+        <h2>Освіта</h2>
+        <article>
+          <h3>Національний університет «Львівська політехніка»</h3>
+          <p>Спеціальність: кібербезпека, група КБ-206</p>
+          <p><time datetime="2025">2025</time> — дотепер</p>
+        </article>
+      </section>
+
+      <section id="navychky">
+        <h2>Навички</h2>
+        <ul>
+          <!-- #рядкові → abbr — абревіатура; title — розшифровка, видно при наведенні мишки -->
+          <li><abbr title="HyperText Markup Language">HTML</abbr>, <abbr title="Cascading Style Sheets">CSS</abbr>, JavaScript</li>
+          <li>Astro, Tailwind CSS, React (базово)</li>
+          <li>Git, GitHub, Vercel</li>
+          <li><abbr title="Search Engine Optimization">SEO</abbr> і швидкість завантаження сайтів</li>
+          <li>Основи кібербезпеки та комп'ютерних мереж</li>
+          <li>Python</li>
+        </ul>
+      </section>
+
+      <section id="kontakty">
+        <h2>Контакти</h2>
+        <!-- #семантика → address — контактні дані автора -->
+        <address>
+          <!-- #посилання → mailto: відкриває поштову програму; tel: — дзвінок з телефона -->
+          Пошта: <a href="mailto:Denys.Odynchak.KB.2025@lpnu.ua">Denys.Odynchak.KB.2025@lpnu.ua</a><br />
+          Телефон: <a href="tel:+380997521737">+38 (099) 752-17-37</a><br />
+          Telegram: <a href="https://t.me/odyn_sites" target="_blank" rel="noopener noreferrer">@odyn_sites</a>
+        </address>
+
+        <h3>Написати мені</h3>
+        <!-- #форма · П1.11 → form збирає дані й відправляє їх.
+             action="#" — куди відправити (сервера немає, тому на цю ж сторінку).
+             #get · П1.15 → method="get": дані йдуть в адресний рядок (?imya=...&email=...).
+             POST відправив би їх у тілі запиту, невидимо — так роблять для паролів -->
+        <form action="#" method="get">
+          <p>
+            <!-- #label · П1.14 → label підписує поле. for="imya" = id поля: клік по підпису
+                 ставить курсор у поле, а читалка екрана вимовляє підпис -->
+            <label for="imya">Ваше ім'я</label><br />
+            <!-- #input · П1.12 П1.13 → type="text" — звичайний текст.
+                 name — ім'я, під яким значення піде на сервер (видно в URL).
+                 placeholder — сіра підказка в порожньому полі.
+                 #валідація · П1.16 → required: без заповнення браузер не відправить форму.
+                 Це перевірка на КЛІЄНТІ; сервер усе одно мусить перевіряти сам (її можна обійти) -->
+            <input type="text" id="imya" name="imya" placeholder="Наприклад, Олена" required />
+          </p>
+          <p>
+            <label for="email">Електронна пошта</label><br />
+            <!-- #input → type="email": браузер сам перевіряє, що є @ і домен -->
+            <input type="email" id="email" name="email" placeholder="name@example.com" required />
+          </p>
+          <p>
+            <label for="telefon">Телефон</label><br />
+            <!-- #input → type="tel": на телефоні відкривається цифрова клавіатура -->
+            <input type="tel" id="telefon" name="telefon" placeholder="+380 XX XXX XX XX" />
+          </p>
+          <p>
+            <label for="tema">Тема</label><br />
+            <!-- #форма → select — випадний список; option — варіант; value — що піде на сервер -->
+            <select id="tema" name="tema">
+              <option value="sayt">Потрібен сайт</option>
+              <option value="spivpratsya">Співпраця</option>
+              <option value="inshe">Інше</option>
+            </select>
+          </p>
+          <p>
+            <label for="povidomlennya">Повідомлення</label><br />
+            <!-- #форма → textarea — багаторядкове поле; rows/cols — розмір -->
+            <textarea id="povidomlennya" name="povidomlennya" rows="4" cols="40" placeholder="Коротко опишіть задачу"></textarea>
+          </p>
+          <p>
+            <!-- #форма → button type="submit" — відправляє форму -->
+            <button type="submit">Надіслати</button>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <!-- #семантика → footer — підвал сторінки. &copy; — HTML-сутність, малює знак © -->
+    <footer>
+      <p>&copy; 2026 Денис Одинчак, вебстудія ODYN</p>
+    </footer>
+  </body>
+</html>
