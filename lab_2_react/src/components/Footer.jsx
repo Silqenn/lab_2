@@ -5,7 +5,7 @@ const rik = new Date().getFullYear()
 // #props → ім'я приходить від App
 function Footer({ imya }) {
   return (
-    <footer>
+    <footer className="bg-slate-900 py-6 text-center text-sm text-slate-400">
       <p>
         &copy; {rik} {imya}, вебстудія ODYN
       </p>

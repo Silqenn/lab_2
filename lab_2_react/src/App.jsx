@@ -39,11 +39,15 @@ function App() {
   // #jsx · П2.3 → return повертає JSX: схоже на HTML, але це JavaScript.
   // JSX може повернути лише ОДИН кореневий елемент — тому все загорнуто в <div>
   return (
-    <div>
+    // #tailwind · ЛР3-Т1 → min-h-screen — висота не менше екрана, bg-stone-100 — світлий фон,
+    // text-slate-800 — колір тексту для всіх вкладених елементів (успадковується)
+    <div className="min-h-screen bg-stone-100 font-sans text-slate-800">
       {/* #props · П2.5 → props — «параметри» компонента, як атрибути в HTML.
           Header отримує ім'я, посаду й назву студії і сам їх виводить */}
       <Header imya="Денис Одинчак" posada="Розробник сайтів, засновник вебстудії" studiya="ODYN" />
-      <main>
+      {/* #grid · ЛР3-Т1 → grid + md:grid-cols-2: на телефоні одна колонка, з ширини 768px (md:) — дві.
+          mx-auto max-w-5xl — блок по центру з обмеженою шириною */}
+      <main className="mx-auto grid max-w-5xl gap-6 px-5 py-10 md:grid-cols-2">
         <About />
         <Experience />
         {/* #props → {proyekty} у фігурних дужках — передаємо JS-змінну (масив), а не текст */}

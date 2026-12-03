@@ -7,6 +7,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
+// #import-tailwind · ЛР3-Т3 → підключаємо index.css з @import "tailwindcss" для всього застосунку
+import './index.css'
 
 // #main → знаходимо в index.html порожній <div id="root"> і «вмонтовуємо» в нього App.
 // Усе резюме далі малює React, а не HTML-файл.
