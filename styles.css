@@ -1,0 +1,314 @@
+/* ════════════════════════════════════════════════════════════════════
+   ЛР3, частина 1 — ЗОВНІШНІЙ файл стилів (external CSS).
+   Тут лежить ОСНОВНА частина правил. Підключений в index.html через
+   <link rel="stylesheet" href="styles.css">.
+   Підказки для захисту — хештеги, Ctrl+F → #хештег.
+   «ЛР3-П4» = питання 4 частини 1 у підготовці до ЛР3.
+   #змінні #box-model #селектори #псевдокласи #атрибути #flex #grid #медіазапит
+   ════════════════════════════════════════════════════════════════════ */
+
+
+/* ── #змінні ─────────────────────────────────────────────────────────
+   Кольори й відступи один раз записані в змінних (custom properties).
+   Щоб змінити акцентний колір на всьому сайті — міняємо один рядок. ЛР3-П10 */
+:root {
+  --chornyi: #14161a;     /* темний фон шапки й текст */
+  --fon: #f4f4f0;         /* світлий фон сторінки */
+  --bilyi: #ffffff;       /* фон карток */
+  --akcent: #c8f03c;      /* лайм ODYN */
+  --siryi: #5b6170;       /* другорядний текст */
+  --mezha: #dcdcd4;       /* колір рамок */
+  --radius: 14px;         /* заокруглення карток */
+}
+
+
+/* ── #box-model · ЛР3-П3 ─────────────────────────────────────────────
+   Box Model: кожен елемент — коробка з 4 шарів:
+   content (вміст) → padding (внутрішній відступ) → border (рамка) → margin (зовнішній відступ).
+   box-sizing: border-box → width рахується РАЗОМ з padding і border.
+   Без нього блок width: 300px + padding 20px + border 1px = 342px, і сітка «їде». */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+/* ── #селектори: СЕЛЕКТОРИ ТЕГІВ · ЛР3-П2 ────────────────────────────
+   Діють на ВСІ елементи з таким тегом. Специфічність найнижча (0,0,1). ЛР3-П4 */
+body {
+  margin: 0;                                   /* прибираємо стандартний відступ браузера */
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--chornyi);
+  background: var(--fon);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: 26px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--akcent);      /* лайм-лінія під заголовком розділу */
+  display: inline-block;                       /* лінія лише під текстом, а не на всю ширину */
+}
+
+img {
+  max-width: 100%;                             /* картинка не вилазить за межі блоку */
+  height: auto;
+}
+
+a {
+  color: #2a5bd7;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+
+/* ── #псевдокласи · ЛР3-П7 ───────────────────────────────────────────
+   Псевдоклас = СТАН елемента, який не видно в HTML:
+   :hover — навели мишку, :focus — елемент активний (клік або Tab), :active — у момент натискання. */
+a:hover {
+  color: var(--chornyi);
+  background: var(--akcent);
+}
+
+
+/* ── #селектори: СЕЛЕКТОР КЛАСУ · ЛР3-П2 ─────────────────────────────
+   .shapka — клас. Клас можна дати БАГАТЬОМ елементам (повторюваний стиль).
+   Специфічність класу 0,1,0 — сильніша за тег. ЛР3-П4
+   #grid → шапка на Grid: 2 колонки — фото (auto = за його шириною) і текст (1fr = решта місця).
+   Фото займає 4 рядки зліва, а ім'я, посада, місто й меню йдуть одне під одним справа. */
+.shapka {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 40px;                            /* відстань між фото і текстом */
+  align-items: center;
+  padding: 48px 6vw;
+  color: var(--bilyi);
+  background: var(--chornyi);
+}
+
+.shapka img {
+  grid-row: 1 / span 4;                        /* фото на 4 рядки: h1, посада, місто, меню */
+  width: 200px;
+  border: 4px solid var(--akcent);             /* #box-model → border */
+  border-radius: var(--radius);
+}
+
+.shapka h1 {
+  font-size: 46px;
+}
+
+.shapka p {
+  margin: 4px 0;
+  color: #c9ccd3;
+}
+
+
+/* #flex · ЛР3-П6 → Flexbox: розкладка в ОДНОМУ напрямку (рядок або колонка).
+   Меню: пункти в рядок, а якщо не влазять — переносяться. */
+.menyu {
+  display: flex;
+  flex-wrap: wrap;                             /* якщо не влазить — переноситься на новий рядок */
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;                            /* прибираємо крапки списку */
+}
+
+.menyu a {
+  display: inline-block;
+  padding: 8px 16px;                           /* #box-model → padding: «повітря» всередині кнопки */
+  border: 1px solid #3a3f4a;
+  border-radius: 999px;
+  color: var(--bilyi);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menyu a:hover {                               /* #псевдокласи → :hover */
+  color: var(--chornyi);
+  background: var(--akcent);
+  border-color: var(--akcent);
+}
+
+
+/* ── #grid · ЛР3-П6 ──────────────────────────────────────────────────
+   CSS Grid: розкладка у ДВА виміри (рядки + колонки).
+   Тут 2 колонки однакової ширини (1fr = одна частка вільного місця).
+   Float не використовуємо: він для обтікання картинок текстом, а не для макетів. */
+.sitka {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 40px auto;                           /* #box-model → margin: auto по боках = блок по центру */
+  padding: 0 20px;
+}
+
+/* Картка-розділ: явне керування Box Model */
+.kartka {
+  margin: 0;                                   /* margin — зовнішній відступ (між картками працює gap) */
+  padding: 28px;                               /* padding — внутрішній відступ */
+  border: 1px solid var(--mezha);              /* border — рамка */
+  border-radius: var(--radius);
+  background: var(--bilyi);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.kartka:hover {                                /* #псевдокласи → :hover на картці */
+  box-shadow: 0 10px 30px rgba(20, 22, 26, 0.12);
+  transform: translateY(-2px);
+}
+
+
+/* ── #селектори: СЕЛЕКТОР ID · ЛР3-П2 ────────────────────────────────
+   #proyekty — ID. ID на сторінці УНІКАЛЬНИЙ (лише один елемент).
+   Специфічність 1,0,0 — сильніша за клас. ЛР3-П4
+   Тут розділи «Проєкти» й «Контакти» займають обидві колонки сітки. */
+#proyekty,
+#kontakty {
+  grid-column: 1 / -1;                         /* від першої до останньої лінії сітки */
+}
+
+/* Список проєктів — Grid з автоматичною кількістю колонок */
+.proyekty {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.proyekty li {
+  padding: 16px;
+  border-left: 4px solid var(--akcent);
+  border-radius: 8px;
+  background: var(--fon);
+}
+
+/* #псевдокласи → :nth-child(even) — кожен ДРУГИЙ пункт списку (парні) */
+#navychky li:nth-child(even) {
+  color: var(--siryi);
+}
+
+
+/* ── #атрибути · ЛР3-П2 ──────────────────────────────────────────────
+   Селектори атрибутів: вибирають елементи за атрибутом у HTML.
+   [target="_blank"] — посилання, що відкриваються в новій вкладці → додаємо стрілку ↗.
+   [href^="tel:"]   — ^= «починається з»: усі посилання-телефони.
+   [type="email"]   — лише поле пошти. */
+a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 0.85em;
+}
+
+a[href^="tel:"] {
+  font-weight: 700;
+  white-space: nowrap;                         /* номер не розривається на два рядки */
+}
+
+
+#kontakty h3 {                                 /* ID + тег: специфічність 1,0,1 */
+  margin-top: 28px;
+}
+
+/* ── Форма ─────────────────────────────────────────────────────────── */
+.forma {
+  max-width: 560px;
+}
+
+.forma input,
+.forma select,
+.forma textarea {
+  width: 100%;                                 /* завдяки border-box padding НЕ збільшує ширину */
+  padding: 10px 12px;
+  border: 1px solid var(--mezha);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--fon);
+}
+
+input[type="email"] {                          /* #атрибути → лише поле пошти */
+  background-image: linear-gradient(90deg, var(--akcent) 4px, transparent 4px);
+}
+
+/* #псевдокласи → :focus — поле, в якому зараз курсор */
+.forma input:focus,
+.forma select:focus,
+.forma textarea:focus {
+  outline: 3px solid var(--akcent);
+  border-color: var(--chornyi);
+  background: var(--bilyi);
+}
+
+.knopka {
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--chornyi);
+  background: var(--akcent);
+  cursor: pointer;
+}
+
+.knopka:hover {                                /* #псевдокласи → :hover */
+  filter: brightness(0.92);
+}
+
+.knopka:active {                               /* #псевдокласи → :active — у момент натискання */
+  transform: scale(0.97);
+}
+
+
+/* ── Підвал ────────────────────────────────────────────────────────── */
+footer {
+  padding: 24px;
+  color: #c9ccd3;
+  background: var(--chornyi);
+  text-align: center;
+}
+
+
+/* ── #медіазапит · ЛР3-П8 ────────────────────────────────────────────
+   Медіазапит: правила всередині працюють ЛИШЕ якщо умова виконується.
+   max-width: 760px → екран вужчий за 760px (телефон, вузьке вікно).
+   Там шапка стає колонкою, а сітка — однією колонкою. */
+@media (max-width: 760px) {
+  .shapka {
+    grid-template-columns: 1fr;                /* одна колонка: фото над текстом */
+    text-align: center;
+    padding: 32px 20px;
+  }
+
+  .shapka img {
+    grid-row: auto;
+    justify-self: center;
+    width: 150px;
+    margin-bottom: 16px;
+  }
+
+  .shapka h1 {
+    font-size: 34px;
+  }
+
+  .menyu {
+    justify-content: center;
+  }
+
+  .sitka {
+    grid-template-columns: 1fr;                /* одна колонка */
+  }
+
+  .kartka {
+    padding: 20px;
+  }
+}
