@@ -71,8 +71,11 @@
           <li><a href="#proyekty">Проєкти</a></li>
           <li><a href="#osvita">Освіта</a></li>
           <li><a href="#navychky">Навички</a></li>
+          <li><a href="#vidhuky">Відгуки</a></li>
           <li><a href="#kontakty">Контакти</a></li>
         </ul>
+        <!-- #тема · ЛР4-З4 → кнопка ручного перемикання день/ніч. Текст на ній міняє script.js -->
+        <button type="button" id="tema-knopka" class="tema-knopka">Нічна тема</button>
       </nav>
     </header>
 
@@ -184,6 +187,14 @@
         </ul>
       </section>
 
+      <!-- #fetch · ЛР4-З2 → порожній список: script.js сам завантажить коментарі з сервера
+           (jsonplaceholder, варіант 19) і створить з них картки -->
+      <section id="vidhuky" class="kartka">
+        <h2>Відгуки попередніх роботодавців</h2>
+        <p id="vidhuky-status">Завантажую відгуки…</p>
+        <div id="vidhuky-spysok" class="vidhuky"></div>
+      </section>
+
       <section id="kontakty" class="kartka">
         <h2>Контакти</h2>
         <!-- #семантика → address — контактні дані автора -->
@@ -246,6 +257,47 @@
     <!-- #семантика → footer — підвал сторінки. &copy; — HTML-сутність, малює знак © -->
     <footer>
       <p>&copy; 2026 Денис Одинчак, вебстудія ODYN</p>
+      <!-- #localStorage · ЛР4-З1 → сюди script.js виводить усе, що лежить у localStorage
+           (інформація про ОС і браузер, збережена при завантаженні сторінки) -->
+      <h2 class="systema-zagolovok">Інформація про систему (з localStorage)</h2>
+      <dl id="systema-info" class="systema"></dl>
     </footer>
+
+    <!-- #modalka · ЛР4-З3 → модальне вікно з формою зворотного зв'язку.
+         Атрибут hidden ховає його; script.js прибере hidden через 1 хвилину -->
+    <div id="modalka" class="modalka" hidden>
+      <div class="modalka-vikno" role="dialog" aria-modal="true" aria-labelledby="modalka-tytul">
+        <h2 id="modalka-tytul">Залишилися питання?</h2>
+        <!-- #formspree · ЛР4-З3 → action — адреса форми на Formspree, method="POST" — дані йдуть
+             у тілі запиту. Formspree сам перешле вміст на пошту власника форми.
+             name у полів — це ключі, під якими дані прийдуть у листі -->
+        <form class="forma" action="https://formspree.io/f/VASH_ENDPOINT" method="POST">
+          <p>
+            <label for="m-imya">Ім'я</label><br />
+            <input type="text" id="m-imya" name="imya" required />
+          </p>
+          <p>
+            <label for="m-email">Email</label><br />
+            <input type="email" id="m-email" name="email" required />
+          </p>
+          <p>
+            <label for="m-telefon">Номер телефону</label><br />
+            <input type="tel" id="m-telefon" name="telefon" placeholder="+380 XX XXX XX XX" required />
+          </p>
+          <p>
+            <label for="m-tekst">Повідомлення</label><br />
+            <textarea id="m-tekst" name="povidomlennya" rows="4" required></textarea>
+          </p>
+          <p>
+            <button class="knopka" type="submit">Надіслати</button>
+            <button class="knopka knopka-druga" type="button" id="modalka-zakryty">Закрити</button>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- #js-pidklyuchennya · ЛР4-Q3 → зовнішній скрипт. defer: завантажується паралельно,
+         а виконується, коли HTML уже розібраний (елементи існують) -->
+    <script src="script.js" defer></script>
   </body>
 </html>

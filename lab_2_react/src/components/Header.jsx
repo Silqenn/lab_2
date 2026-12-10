@@ -8,7 +8,7 @@
 const menyu =
   'inline-block rounded-full border border-slate-600 px-4 py-2 text-sm transition hover:border-lime-300 hover:bg-lime-300 hover:text-slate-900'
 
-function Header({ imya, posada, studiya }) {
+function Header({ imya, posada, studiya, theme, onTheme }) {
   return (
     // #адаптивність · ЛР3-Т4 → md:grid-cols-[auto_1fr]: з 768px фото зліва, текст справа;
     // без префікса (телефон) — усе в одну колонку по центру
@@ -32,8 +32,14 @@ function Header({ imya, posada, studiya }) {
           <li><a className={menyu} href="#proyekty">Проєкти</a></li>
           <li><a className={menyu} href="#osvita">Освіта</a></li>
           <li><a className={menyu} href="#navychky">Навички</a></li>
+          <li><a className={menyu} href="#vidhuky">Відгуки</a></li>
           <li><a className={menyu} href="#kontakty">Контакти</a></li>
         </ul>
+        {/* #тема · ЛР4-Ч2-З4 → кнопка ручного перемикання; onClick викликає функцію з App.
+            Підпис показує, НА ЯКУ тему перемкне */}
+        <button type="button" onClick={onTheme} className={`${menyu} mt-3 cursor-pointer bg-transparent`}>
+          {theme === 'dark' ? 'Денна тема' : 'Нічна тема'}
+        </button>
       </nav>
     </header>
   )

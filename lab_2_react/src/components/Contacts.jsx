@@ -4,19 +4,19 @@
 // #псевдокласи · ЛР3-Т4 → focus:ring-4 focus:ring-lime-300 — лайм-обвідка, коли в полі курсор.
 // Однаковий клас для всіх полів форми винесений у змінну
 const pole =
-  'w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 transition focus:border-slate-900 focus:bg-white focus:ring-4 focus:ring-lime-300 focus:outline-none'
+  'w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 transition dark:border-slate-600 dark:bg-slate-900 dark:focus:bg-slate-900 focus:border-slate-900 dark:focus:border-lime-300 focus:bg-white focus:ring-4 focus:ring-lime-300 focus:outline-none'
 
 function Contacts() {
   return (
-    <section id="kontakty" className="rounded-2xl border border-stone-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg md:col-span-2">
-      <h2 className="mb-4 inline-block border-b-4 border-lime-300 pb-1 text-2xl font-bold text-slate-900">Контакти</h2>
+    <section id="kontakty" className="rounded-2xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg md:col-span-2">
+      <h2 className="mb-4 inline-block border-b-4 border-lime-300 pb-1 text-2xl font-bold text-slate-900 dark:text-white">Контакти</h2>
       <address className="space-y-1 not-italic">
-        Пошта: <a className="font-medium text-blue-700 underline-offset-4 hover:underline"  href="mailto:Denys.Odynchak.KB.2025@lpnu.ua">Denys.Odynchak.KB.2025@lpnu.ua</a>
+        Пошта: <a className="font-medium text-blue-700 dark:text-blue-300 underline-offset-4 hover:underline"  href="mailto:Denys.Odynchak.KB.2025@lpnu.ua">Denys.Odynchak.KB.2025@lpnu.ua</a>
         <br />
-        Телефон: <a className="font-medium text-blue-700 underline-offset-4 hover:underline"  href="tel:+380997521737">+38 (099) 752-17-37</a>
+        Телефон: <a className="font-medium text-blue-700 dark:text-blue-300 underline-offset-4 hover:underline"  href="tel:+380997521737">+38 (099) 752-17-37</a>
         <br />
         Telegram:{' '}
-        <a className="font-medium text-blue-700 underline-offset-4 hover:underline"  href="https://t.me/odyn_sites" target="_blank" rel="noopener noreferrer">
+        <a className="font-medium text-blue-700 dark:text-blue-300 underline-offset-4 hover:underline"  href="https://t.me/odyn_sites" target="_blank" rel="noopener noreferrer">
           @odyn_sites
         </a>
       </address>

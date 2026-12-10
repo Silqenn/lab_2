@@ -312,3 +312,167 @@ footer {
     padding: 20px;
   }
 }
+
+
+/* ════════════════════════════════════════════════════════════════════
+   ЛР4, частина 1 — стилі для JavaScript-функцій.
+   #тема #модалка #відгуки
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── #тема · ЛР4-З4 ──────────────────────────────────────────────────
+   Нічна тема: JavaScript додає клас dark на <body>, а тут ми ПЕРЕВИЗНАЧАЄМО змінні.
+   Оскільки всі кольори взяті зі змінних, достатньо замінити їх значення. */
+body.dark {
+  --fon: #0e0f12;
+  --bilyi: #1b1e24;
+  --mezha: #2e323b;
+  --siryi: #a3a8b5;
+  --chornyi: #08090b;   /* фон шапки й підвалу ще темніший за сторінку */
+  color: #ececec;       /* текст на сторінці стає світлим */
+}
+
+body.dark main a {      /* посилання на темному фоні: світліший синій */
+  color: #8fb0ff;
+}
+
+body.dark main a:hover {
+  color: #14161a;       /* на лаймовому фоні при наведенні — темний текст */
+}
+
+body.dark .forma input,
+body.dark .forma select,
+body.dark .forma textarea {
+  color: #ececec;
+}
+
+body.dark .forma input:focus,
+body.dark .forma textarea:focus {
+  border-color: var(--akcent);
+}
+
+.tema-knopka {
+  margin-top: 12px;
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  color: var(--bilyi);
+  background: transparent;
+  border: 1px solid #3a3f4a;
+  border-radius: 999px;
+}
+
+.tema-knopka:hover {
+  color: #14161a;
+  background: var(--akcent);
+  border-color: var(--akcent);
+}
+
+
+/* ── #відгуки · ЛР4-З2 ───────────────────────────────────────────────
+   Картки з коментарями: сітка з автоматичною кількістю колонок (мінімум 260px) */
+.vidhuky {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.vidhuk {
+  padding: 16px;
+  background: var(--fon);
+  border-left: 4px solid var(--akcent);
+  border-radius: 8px;
+}
+
+.vidhuk h3 {
+  font-size: 17px;
+  text-transform: capitalize;   /* назви в коментарях маленькими літерами — робимо з великої */
+}
+
+.vidhuk p {
+  margin: 0 0 8px;
+}
+
+.vidhuk-email {
+  font-size: 14px;
+  color: var(--siryi);
+}
+
+
+/* ── #модалка · ЛР4-З3 ───────────────────────────────────────────────
+   position: fixed — елемент прив'язаний до вікна браузера, а не до сторінки;
+   inset: 0 — розтягнути на весь екран; напівпрозорий фон затемнює сайт під вікном. */
+.modalka {
+  position: fixed;
+  inset: 0;
+  z-index: 100;                 /* поверх усього іншого */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Атрибут hidden за замовчуванням ховає елемент, але display: flex вище його перебиває —
+   тому прописуємо hidden окремо, інакше вікно було б видно одразу */
+.modalka[hidden] {
+  display: none;
+}
+
+.modalka-vikno {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;             /* на малому екрані вікно прокручується всередині */
+  padding: 24px;
+  background: var(--bilyi);
+  border-radius: var(--radius);
+}
+
+.knopka-druga {
+  margin-left: 8px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--mezha);
+}
+
+
+/* ── #localStorage · ЛР4-З1 — інформація про систему у футері ───────── */
+.systema-zagolovok {
+  margin-top: 24px;
+  font-size: 18px;
+  border-bottom: 0;
+}
+
+.systema {
+  display: grid;
+  grid-template-columns: max-content 1fr;   /* ліва колонка — під ширину найдовшого ключа */
+  gap: 4px 16px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.systema dt {
+  color: var(--akcent);
+}
+
+.systema dd {
+  margin: 0;
+  word-break: break-word;       /* довгий userAgent переноситься, а не розпирає сторінку */
+}
+
+/* Шапка й меню беруть колір тексту зі змінної --bilyi, яка в нічній темі темна —
+   тому для них фіксуємо білий колір, інакше текст зливається з фоном */
+body.dark .shapka,
+body.dark .menyu a,
+body.dark .tema-knopka {
+  color: #ffffff;
+}
+
+body.dark .menyu a:hover,
+body.dark .tema-knopka:hover {
+  color: #14161a;
+}
