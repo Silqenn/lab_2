@@ -28,7 +28,7 @@ function ContactForm() {
         <h2 className="mb-4 text-2xl font-bold">Залишилися питання?</h2>
         {/* #formspree → звичайний <form>: action — адреса Formspree, method="POST".
             name у полів — ключі, під якими дані прийдуть у листі */}
-        <form className="space-y-4" action="https://formspree.io/f/VASH_ENDPOINT" method="POST">
+        <form className="space-y-4" action="https://formspree.io/f/xbgydezq" method="POST">
           <p>
             <label className="mb-1 block text-sm font-medium" htmlFor="m-imya">Ім'я</label>
             <input className={pole} type="text" id="m-imya" name="imya" required />
