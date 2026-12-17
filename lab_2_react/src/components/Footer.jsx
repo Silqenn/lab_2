@@ -36,7 +36,7 @@ function Footer({ imya }) {
   return (
     <footer className="bg-slate-900 py-6 text-center text-sm text-slate-400">
       <p>
-        &copy; {rik} {imya}, вебстудія ODYN
+        &copy; {rik} {imya}, вебстудія ODYN · Опубліковано на Vercel
       </p>
       {/* #map · П2.8 → .map() перетворює масив на список елементів;
           key — унікальна мітка, за якою React відрізняє елементи списку */}
